@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dancing Bear</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #1e88ff 0%, #0a3d9c 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Trebuchet MS', sans-serif;
+    overflow: hidden;
+  }
+
+  h1 {
+    color: #fff;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.3);
+    animation: bob 2s ease-in-out infinite;
+  }
+
+  /* The whole bear dances */
+  .bear {
+    position: relative;
+    width: 220px;
+    height: 280px;
+    transform-origin: bottom center;
+    animation: dance 1.2s ease-in-out infinite;
+  }
+
+  .pink { background: #ff7bb5; }
+  .pink-dark { background: #ff4f9e; }
+
+  /* Body */
+  .body {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 140px; height: 160px;
+    border-radius: 60px 60px 55px 55px;
+    background: #ff7bb5;
+    z-index: 2;
+  }
+  .belly {
+    position: absolute;
+    bottom: 18px; left: 50%;
+    transform: translateX(-50%);
+    width: 90px; height: 105px;
+    border-radius: 50%;
+    background: #ffd3e6;
+    z-index: 3;
+  }
+
+  /* Head */
+  .head {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 130px; height: 120px;
+    border-radius: 50%;
+    background: #ff7bb5;
+    z-index: 4;
+  }
+  .ear {
+    position: absolute;
+    top: -6px;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: #ff7bb5;
+    z-index: 4;
+  }
+  .ear.left { left: -2px; }
+  .ear.right { right: -2px; }
+  .ear .inner {
+    position: absolute;
+    top: 12px; left: 12px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #ffd3e6;
+  }
+
+  .muzzle {
+    position: absolute;
+    bottom: 18px; left: 50%;
+    transform: translateX(-50%);
+    width: 70px; height: 52px;
+    border-radius: 50%;
+    background: #ffe5f0;
+    z-index: 5;
+  }
+  .nose {
+    position: absolute;
+    top: 10px; left: 50%;
+    transform: translateX(-50%);
+    width: 22px; height: 16px;
+    border-radius: 50%;
+    background: #c0246e;
+  }
+  .eye {
+    position: absolute;
+    top: 46px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: #3a1020;
+    z-index: 6;
+  }
+  .eye.left { left: 36px; }
+  .eye.right { right: 36px; }
+
+  /* Arms */
+  .arm {
+    position: absolute;
+    top: 150px;
+    width: 44px; height: 110px;
+    border-radius: 30px;
+    background: #ff5fa5;
+    z-index: 1;
+  }
+  .arm.left {
+    left: 6px;
+    transform-origin: top center;
+    animation: wave-left 1.2s ease-in-out infinite;
+  }
+  .arm.right {
+    right: 6px;
+    transform-origin: top center;
+    animation: wave-right 1.2s ease-in-out infinite;
+  }
+
+  /* Legs */
+  .leg {
+    position: absolute;
+    bottom: -20px;
+    width: 50px; height: 80px;
+    border-radius: 28px;
+    background: #ff5fa5;
+    z-index: 1;
+  }
+  .leg.left { left: 42px; }
+  .leg.right { right: 42px; }
+
+  @keyframes dance {
+    0%   { transform: rotate(-5deg) translateY(0); }
+    25%  { transform: rotate(0deg) translateY(-14px); }
+    50%  { transform: rotate(5deg) translateY(0); }
+    75%  { transform: rotate(0deg) translateY(-14px); }
+    100% { transform: rotate(-5deg) translateY(0); }
+  }
+  @keyframes wave-left {
+    0%, 100% { transform: rotate(20deg); }
+    50%      { transform: rotate(-35deg); }
+  }
+  @keyframes wave-right {
+    0%, 100% { transform: rotate(-20deg); }
+    50%      { transform: rotate(35deg); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+</style>
+</head>
+<body>
+  <h1>🐻 Dancing Bear 🐻</h1>
+  <div class="bear">
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+    <div class="leg left"></div>
+    <div class="leg right"></div>
+    <div class="body">
+      <div class="belly"></div>
+    </div>
+    <div class="head">
+      <div class="ear left"><div class="inner"></div></div>
+      <div class="ear right"><div class="inner"></div></div>
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="muzzle">
+        <div class="nose"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

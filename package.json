@@ -1,0 +1,12 @@
+{
+  "name": "my-second-app",
+  "version": "1.0.0",
+  "description": "A pink dancing bear on a blue background",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
